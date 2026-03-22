@@ -1,0 +1,59 @@
+# ─── Environment & Secrets ───────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets/
+
+# ─── Docker Runtime ──────────────────────────────────────────────────────────
+# Named-volume data directories (if bind-mounted locally)
+data/
+**/data/
+pgdata/
+**/pgdata/
+mongo-data/
+**/mongo-data/
+redis-data/
+**/redis-data/
+mysql-data/
+**/mysql-data/
+mariadb-data/
+**/mariadb-data/
+mssql-data/
+**/mssql-data/
+
+# Docker override files
+docker-compose.override.yml
+
+# ─── OS Metadata ─────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ─── Editors & IDEs ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ─── Logs ────────────────────────────────────────────────────────────────────
+*.log
+logs/
+**/logs/
+
+# ─── Temporary Files ─────────────────────────────────────────────────────────
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig

@@ -1,0 +1,47 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: mariadb
+    restart: unless-stopped
+    ports:
+      - "3307:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpassword
+      MARIADB_USER: admin
+      MARIADB_PASSWORD: password
+      MARIADB_DATABASE: mydb
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - mariadb_network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin_mariadb
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: 3306
+      PMA_USER: admin
+      PMA_PASSWORD: password
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    networks:
+      - mariadb_network
+
+volumes:
+  mariadb_data:
+    name: mariadb_data
+
+networks:
+  mariadb_network:
+    name: mariadb_network

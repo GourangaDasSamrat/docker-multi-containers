@@ -1,8 +1,5 @@
 # 🐳 Docker Multi-Containers
 
-[![CI — Validate & Test All Compose Stacks](https://github.com/GoruangaDasSamrat/docker-multi-containers/actions/workflows/ci.yml/badge.svg)](https://github.com/GoruangaDasSamrat/docker-multi-containers/actions/workflows/ci.yml)
-[![Release](https://github.com/GoruangaDasSamrat/docker-multi-containers/actions/workflows/release.yml/badge.svg)](https://github.com/GoruangaDasSamrat/docker-multi-containers/actions/workflows/release.yml)
-[![Weekly Freshness](https://github.com/GoruangaDasSamrat/docker-multi-containers/actions/workflows/scheduled-freshness.yml/badge.svg)](https://github.com/GoruangaDasSamrat/docker-multi-containers/actions/workflows/scheduled-freshness.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 A curated collection of production-ready Docker Compose configurations for the most widely used databases — each available in two flavours: **standalone** (database only) and **with GUI** (database + management tool).
@@ -58,7 +55,6 @@ Setting up a database container for the first time often means wading through do
 - Local development environments
 - Rapid prototyping and proof-of-concept work
 - Learning Docker Compose patterns
-- CI/CD pipeline test databases
 - Teaching and workshops
 
 ---
@@ -106,28 +102,6 @@ docker-multi-containers/
 ## 🔒 Security Notice
 
 All credentials in this repository are intentional **development defaults**. **Never use these in production.** Always rotate credentials, use Docker secrets or environment files (`.env`), and restrict port bindings before deploying to any shared or public environment.
-
----
-
-## ⚙️ CI / CD
-
-This repository uses four GitHub Actions workflows:
-
-| Workflow | Trigger | Purpose |
-|---|---|---|
-| **CI** | Push to `main`/`develop`, PRs | Lints all compose files, smoke-tests all 12 stacks (start → healthy → verify → stop) |
-| **Release** | Push of a `vX.Y.Z` tag | Runs full CI, then publishes a GitHub Release with a changelog and downloadable zip |
-| **PR Checks** | Every pull request | Auto-labels PRs by database folder, enforces README parity with compose changes |
-| **Weekly Freshness** | Every Monday 06:00 UTC | Pulls latest images, re-runs full test suite, opens a GitHub Issue on failure |
-
-### Creating a release
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-The Release workflow will run CI, generate a changelog from git history, and publish a GitHub Release with a source zip attached automatically.
 
 ---
 
